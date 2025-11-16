@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Commande de Pizza</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Police + mise en page générale */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+
+        header {
+            background-color: #ff6347;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        header img {
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        main {
+            width: 80%;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+
+        section h2 {
+            background-color: #ffe4d8;
+            padding: 10px;
+            border-left: 5px solid #ff6347;
+            margin-bottom: 15px;
+        }
+
+        section {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Images */
+        figure {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+
+        figure img {
+            border-radius: 5px;
+        }
+
+        figcaption {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* Champs du formulaire */
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        /* Bouton d’envoi */
+        button {
+            width: 100%;
+            background-color: #ff6347;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Champs obligatoires */
+        input[required]:invalid {
+            border: 2px solid red;
+        }
+
+        input[required]:valid {
+            border: 2px solid green;
+        }
+
+
+        button:hover {
+            background-color: #e2533a;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="images/logo.jpg" alt="Logo de la pizzeria" height="100px" width="100px">
+        <h1>SEN PIZZERIA</h1>
+    </header>
+    <main>
+        <section id="pizza">
+            <h2>Choix de Pizza</h2>
+
+            <figure>
+                <img src="images/margherita.jpg" alt="Margherita" height="100px" width="100px">
+                <figcaption>Margherita</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/pepperoni.jpg" alt="Pepperoni" height="100px" width="100px">
+                <figcaption>Pepperoni</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/vegetarienne.jpg" alt="Végétarienne" height="100px" width="100px">
+                <figcaption>Végétarienne</figcaption>
+            </figure>
+
+            <label for="pizza-type">Type de pizza :</label>
+            <select id="pizza-type" name="pizza-type">
+                <option value="margherita">Margherita - 3€</option>
+                <option value="pepperoni">Pepperoni - 3€</option>
+                <option value="vegetarienne">Végétarienne - 3€</option>
+            </select>
+
+            <label for="pizza-quantity">Quantité :</label>
+            <input type="number" id="pizza-quantity" name="pizza-quantity" min="0" value="0">
+
+            <label for="huile">Supplément d'huile :</label>
+            <input type="checkbox" id="huile" name="huile">
+        </section>
+
+        <section id="boissons">
+            <h2>Choix de Boisson</h2>
+
+            <figure>
+                <img src="images/coca.jpg" alt="Coca" height="100px" width="100px">
+                <figcaption>Coca</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/eau.jpg" alt="Eau" height="100px" width="100px">
+                <figcaption>Eau</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/juspomme.jpg" alt="Jus Pomme" height="100px" width="100px">
+                <figcaption>Jus Pomme</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/biere.jpg" alt="Bière" height="100px" width="100px">
+                <figcaption>Bière</figcaption>
+            </figure>
+
+            <label for="boisson-type">Type de boisson :</label>
+            <select id="boisson-type" name="boisson-type">
+                <option value="coca">Coca - 2€</option>
+                <option value="eau">Eau - 2€</option>
+                <option value="jus">Jus - 2€</option>
+                <option value="biere">Bière - 2€</option>
+            </select>
+
+            <label for="boisson-quantity">Quantité :</label>
+            <input type="number" id="boisson-quantity" name="boisson-quantity" min="0" value="0">
+        </section>
+
+        <section id="coordonnees">
+            <h2>Coordonnées du Client</h2>
+
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" required placeholder="Votre nom complet">
+
+            <label for="telephone">Téléphone portable :</label>
+            <input type="tel" id="telephone" name="telephone" required pattern="[0-9]{10}"
+                placeholder="10 chiffres ex : 0612345678">
+
+            <label for="adresse">Adresse :</label>
+            <input type="text" id="adresse" name="adresse" required placeholder="Votre adresse">
+
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" placeholder="exemple@gmail.com">
+
+            <label for="commentaires">Commentaires :</label>
+            <textarea id="commentaires" name="commentaires" placeholder="Exemple : sans olive"></textarea>
+        </section>
+
+        <button type="button" id="envoyer">Envoyer</button>
+    </main>
+</body>
+
+</html>
